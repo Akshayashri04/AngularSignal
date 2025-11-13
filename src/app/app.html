@@ -1,0 +1,57 @@
+
+<nav class="navbar">
+  <h1>Digital Store</h1>
+  <button class="cart-btn" (click)="toggleCart()">
+    🛒 Cart ({{ cartCount() }})
+  </button>
+</nav>
+
+<hr />
+
+
+<div *ngIf="cartVisible()" class="cart">
+  <h2>Your Cart</h2>
+
+  <div *ngIf="cartItems().length === 0">
+    <p>No items in your cart</p>
+  </div>
+
+  
+<table border="1px solid"> 
+   <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+      <tbody>
+      <tr *ngFor="let item of cartItems()">
+        <td>{{ item.name }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.qty }}</td>
+        <td>₹{{ item.price * item.qty }}</td>
+        <td>
+          <button (click)="removeFromCart(item.id)">Remove</button>
+        </td>
+      </tr>
+    </tbody>
+    </table>
+  
+
+  <h3>Total: ₹{{ total() }}</h3>
+
+</div>
+<hr />
+
+
+<h2>Products</h2>
+<div class="product-container">
+  <div *ngFor="let p of products()" class="product-card">
+    <h3>{{ p.name }}</h3>
+    <p>₹{{ p.price }}</p>
+    <button (click)="addToCart(p)">Add to Cart</button>
+  </div>
+</div>
